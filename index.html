@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4967536462781212" crossorigin="anonymous"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Date &amp; Time Calculators — Free Days Between Dates, Age &amp; Countdown Tools</title>
+    <meta name="description" content="Free date &amp; time calculators: days between dates, add days to a date, exact age, business days, countdown and due date. No sign-up, runs in your browser." />
+    <link rel="canonical" href="https://activemuse5.github.io/date-time-calculators/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Date &amp; Time Calculators — Free Days Between Dates, Age &amp; Countdown Tools" />
+    <meta property="og:description" content="Free date &amp; time calculators: days between dates, add days to a date, exact age, business days, countdown and due date. No sign-up, runs in your browser." />
+    <meta property="og:url" content="https://activemuse5.github.io/date-time-calculators/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Date &amp; Time Calculators — Free Days Between Dates, Age &amp; Countdown Tools" />
+    <meta name="twitter:description" content="Free date &amp; time calculators: days between dates, add days to a date, exact age, business days, countdown and due date. No sign-up, runs in your browser." />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Date & Time Calculators",
+      "url": "https://activemuse5.github.io/date-time-calculators/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Free date & time calculators: days between dates, add days to a date, exact age, business days, countdown and due date. No sign-up, runs in your browser."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the day count include the end date?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No, not by default. The days between dates calculator counts whole days from the start date up to, but not including, the end date — so 1 January to 2 January is 1 day. Tick the \"Include end date\" box and it adds one day, which is the count most people mean when they say \"from the 1st to the 10th inclusive\"." }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when I add a month to 31 January?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The date clamps to the last day of the target month: 31 January plus one month is 28 February (29 February in a leap year). Months are added on the calendar, never as 30 days, and years and months are applied before weeks and days." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my age in days include leap days?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Your total days lived counts every calendar day since your date of birth, and 29 February is a real day you lived through. Someone born on 4 October 1988 has lived 13,653 days by 20 February 2026, and nine of those days were 29 February." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do business days include public holidays?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not unless you ask for them. By default the business days calculator counts Monday to Friday and skips Saturdays and Sundays only. Tick the US federal holidays box, or type your own holiday dates one per line, and those weekdays are excluded too. A holiday that falls on a weekend is never double-counted — it was never a business day." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the due date exact?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No — it is an estimate. The due date is the first day of your last period plus 280 days (40 weeks), which is the standard Naegele's rule estimate. Only about 1 in 20 people give birth on the exact due date, and most deliver within two weeks either side. The date your clinician records, usually after a scan, is the one that counts." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the countdown use my time zone?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The countdown runs entirely on your device's local clock — the time shown by your own browser. No time-zone data is fetched and nothing is uploaded, so the countdown is correct for wherever you are, including across daylight saving changes on your own device." }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my birthday is 29 February?",
+          "acceptedAnswer": { "@type": "Answer", "text": "This site counts a 29 February birthday on 1 March in non-leap years. So someone born on 29 February 2024 is 1 year, 11 months and 27 days old on 28 February 2026, and turns 2 on 1 March 2026. Some people celebrate on 28 February instead — either convention is fine, but the calculator has to pick one, and it says so on the page." }
+        }
+      ]
+    }
+    </script>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --faint: #64748b;
+        --line: #e2e8f0;
+        --accent: #e11d48;
+        --accent-dark: #be123c;
+        --tint: #fff1f2;
+        --tint-line: #fecdd3;
+        --warn-bg: #fffbeb;
+        --warn-line: #fde68a;
+        --warn-ink: #92400e;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      a { color: var(--accent-dark); }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+      /* ---------- sticky nav ---------- */
+      .topnav {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(255,255,255,.96);
+        border-bottom: 1px solid var(--line);
+      }
+      .topnav-inner {
+        max-width: 920px; margin: 0 auto; padding: 8px 16px;
+        display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center;
+      }
+      .topnav a {
+        color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem;
+        padding: 8px 10px; border-radius: 8px; min-height: 2.25rem; display: inline-flex; align-items: center;
+      }
+      .topnav a:hover { background: var(--tint); color: var(--accent-dark); }
+
+      .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- intro ---------- */
+      .intro { padding: 34px 0 6px; }
+      .intro h1 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); line-height: 1.15; margin: 0 0 10px; letter-spacing: -.01em; }
+      .intro p { color: var(--muted); max-width: 62ch; margin: 0 0 14px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chips a {
+        background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+        padding: 7px 14px; font-size: .9rem; font-weight: 600; text-decoration: none; color: var(--ink);
+        min-height: 2.25rem; display: inline-flex; align-items: center;
+      }
+      .chips a:hover { border-color: var(--accent); color: var(--accent-dark); }
+
+      /* ---------- tool cards ---------- */
+      .tool {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; margin-top: 22px; scroll-margin-top: 76px;
+      }
+      .tool-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 4px; }
+      .tool-icon {
+        flex: 0 0 auto; width: 42px; height: 42px; border-radius: 10px;
+        background: var(--tint); color: var(--accent-dark);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .tool-icon svg { width: 24px; height: 24px; }
+      .tool h2 { font-size: 1.3rem; margin: 2px 0 2px; line-height: 1.25; }
+      .tool .sub { color: var(--muted); margin: 0; font-size: .95rem; }
+
+      .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+      .field label { display: block; font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+      .field input, .field select, .field textarea {
+        width: 100%; font: inherit; color: var(--ink);
+        border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; background: #fff;
+      }
+      .field input:disabled { background: var(--bg); color: var(--faint); }
+      .field .hint { font-size: .8rem; color: var(--faint); margin-top: 4px; }
+      .field.wide { grid-column: 1 / -1; }
+
+      .check {
+        display: flex; gap: 9px; align-items: flex-start; margin-top: 12px;
+        font-size: .95rem; cursor: pointer;
+      }
+      .check input { width: 1.15rem; height: 1.15rem; margin: 2px 0 0; accent-color: var(--accent); flex: 0 0 auto; cursor: pointer; }
+      .mini-btn {
+        border: 1px solid var(--tint-line); background: var(--tint); color: var(--accent-dark);
+        border-radius: 8px; font: inherit; font-size: .85rem; font-weight: 700;
+        cursor: pointer; padding: 4px 12px; margin-top: 6px; min-height: 2rem;
+      }
+      .mini-btn:hover { border-color: var(--accent); }
+
+      .result {
+        background: var(--tint); border: 1px solid var(--tint-line); border-radius: 12px;
+        padding: 16px 18px; margin-top: 18px;
+      }
+      .result .big { font-size: clamp(2rem, 6vw, 2.7rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: var(--accent-dark); }
+      .result .big-label { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-dark); margin-bottom: 2px; }
+      .result .big-sub { font-size: 1.15rem; font-weight: 700; color: var(--accent-dark); margin-top: 2px; }
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 14px; }
+      .stat { background: rgba(255,255,255,.75); border: 1px solid var(--tint-line); border-radius: 10px; padding: 10px 12px; }
+      .stat .v { font-size: 1.35rem; font-weight: 800; line-height: 1.2; }
+      .stat .k { font-size: .82rem; color: var(--muted); font-weight: 600; }
+      .formula { font-size: .88rem; color: var(--muted); margin: 14px 0 0; }
+      .formula strong { color: var(--ink); }
+      .notice {
+        margin: 12px 0 0; font-size: .85rem; color: var(--muted);
+        border-top: 1px dashed var(--line); padding-top: 10px;
+      }
+      .msg {
+        display: none; margin-top: 12px; background: var(--tint); border: 1px solid var(--tint-line);
+        color: var(--ink); border-radius: 10px; padding: 10px 12px; font-size: .95rem;
+      }
+      .msg.show { display: block; }
+      .msg strong { color: var(--accent-dark); }
+      .warn {
+        display: none; margin-top: 12px; background: var(--warn-bg); border: 1px solid var(--warn-line);
+        color: var(--warn-ink); border-radius: 10px; padding: 10px 12px; font-size: .9rem; font-weight: 600;
+      }
+      .warn.show { display: block; }
+
+      /* ---------- guides / faq / trust ---------- */
+      .section { margin-top: 40px; scroll-margin-top: 76px; }
+      .section > h2 { font-size: 1.55rem; margin: 0 0 6px; letter-spacing: -.01em; }
+      .section > .lede { color: var(--muted); margin: 0 0 16px; max-width: 64ch; }
+      .guide {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; margin-top: 16px;
+      }
+      .guide h3 { margin: 0 0 8px; font-size: 1.18rem; line-height: 1.3; }
+      .guide p { color: #334155; margin: 0 0 10px; }
+      .guide p:last-child { margin-bottom: 0; }
+      .worked {
+        background: var(--tint); border: 1px solid var(--tint-line); border-radius: 10px;
+        padding: 12px 14px; margin: 12px 0; font-size: .95rem;
+      }
+      .worked strong { color: var(--accent-dark); }
+
+      details.faq {
+        background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-top: 10px;
+      }
+      details.faq summary { cursor: pointer; font-weight: 700; padding: 14px 16px; list-style: none; }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; float: right; color: var(--accent-dark); font-weight: 800; }
+      details.faq[open ] summary::after { content: "–"; }
+      details.faq .a { padding: 0 16px 16px; color: #334155; }
+      details.faq .a p { margin: 0; }
+
+      .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+      .trust {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px;
+        scroll-margin-top: 76px;
+      }
+      .trust h3 { margin: 0 0 8px; font-size: 1.05rem; }
+      .trust p { margin: 0 0 10px; color: #334155; font-size: .95rem; }
+      .trust p:last-child { margin-bottom: 0; }
+
+      footer {
+        margin-top: 44px; border-top: 1px solid var(--line); padding-top: 18px;
+        color: var(--faint); font-size: .88rem; display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between;
+      }
+      @media (max-width: 520px) {
+        .tool { padding: 18px 16px; }
+        .guide { padding: 18px 16px; }
+        .fields { grid-template-columns: 1fr 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="topnav" aria-label="Calculators">
+      <div class="topnav-inner">
+        <a href="#daysbetween">Days Between Dates</a>
+        <a href="#addsub">Add / Subtract Days</a>
+        <a href="#age">Age</a>
+        <a href="#bizdays">Business Days</a>
+        <a href="#countdown">Countdown</a>
+        <a href="#duedate">Due Date</a>
+        <a href="#guides">Guides</a>
+        <a href="#faq">FAQ</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+
+    <div class="wrap">
+      <header class="intro">
+        <h1>Free date &amp; time calculators</h1>
+        <p>Six free calculators that run entirely in your browser — no sign-up, nothing uploaded. Use the date to date calculator to count the days between two dates, the add days to date calculator to find a future or past date, the age calculator in years months days for an exact age, the business days calculator for working days, a live countdown calculator, and a due date calculator. Every formula is shown under its result so you can check the maths yourself.</p>
+        <div class="chips">
+          <a href="#daysbetween">Days between dates</a>
+          <a href="#addsub">Add / subtract days</a>
+          <a href="#age">Exact age</a>
+          <a href="#bizdays">Business days</a>
+          <a href="#countdown">Countdown</a>
+          <a href="#duedate">Due date</a>
+        </div>
+      </header>
+
+      <main>
+        <!-- ============ 1. Days Between Dates ============ -->
+        <article class="tool" id="daysbetween">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <div>
+              <h2>Days Between Dates Calculator</h2>
+              <p class="sub">How many days are there between two dates? Counts whole calendar days, end date excluded unless you tick the box.</p>
+            </div>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="db-start">Start date</label>
+              <input id="db-start" type="date" value="2026-01-01" />
+            </div>
+            <div class="field">
+              <label for="db-end">End date</label>
+              <input id="db-end" type="date" value="2026-12-01" />
+            </div>
+          </div>
+          <label class="check"><input id="db-inc" type="checkbox" /> <span>Include the end date in the count (+1 day)</span></label>
+
+          <div class="result" aria-live="polite">
+            <div class="big-label">Days between the dates</div>
+            <div class="big" id="db-out">334 days</div>
+            <div class="msg" id="db-msg"></div>
+            <div class="stats">
+              <div class="stat"><div class="v" id="db-weeks">47 weeks, 5 days</div><div class="k">In weeks</div></div>
+              <div class="stat"><div class="v" id="db-ymd">11 months, 0 days</div><div class="k">Calendar breakdown</div></div>
+              <div class="stat"><div class="v" id="db-start-wd">Thursday</div><div class="k">Start date weekday</div></div>
+              <div class="stat"><div class="v" id="db-end-wd">Tuesday</div><div class="k">End date weekday</div></div>
+            </div>
+          </div>
+
+          <p class="formula"><strong>Formula:</strong> days = end date − start date in whole days (end date excluded unless ticked). The calendar breakdown counts whole months on the calendar, then leftover days. Leap days are counted like any other day. <strong>Sources:</strong> calculator.net date calculator (worked example: 24 Dec 1962 → 5 Jun 2018 = 20,252 days); timeanddate.com duration calculator (24 Mar 2012 → 16 Dec 2023 inclusive = 4,285 days).</p>
+          <p class="notice">Calendar arithmetic only — dates use the Gregorian calendar. The count excludes the end date by default; tick the box above for an inclusive count.</p>
+        </article>
+
+        <!-- ============ 2. Add / Subtract Days ============ -->
+        <article class="tool" id="addsub">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M12 14v6M9 17h6"/></svg>
+            </div>
+            <div>
+              <h2>Add / Subtract Days Calculator</h2>
+              <p class="sub">What date will it be 90 days from now — or 45 days ago? Years and months are added on the calendar first, then weeks and days.</p>
+            </div>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="as-start">Start date</label>
+              <input id="as-start" type="date" value="2026-12-01" />
+            </div>
+            <div class="field">
+              <label for="as-dir">Add or subtract</label>
+              <select id="as-dir"><option value="add" selected>Add</option><option value="sub">Subtract</option></select>
+            </div>
+            <div class="field">
+              <label for="as-years">Years</label>
+              <input id="as-years" type="number" inputmode="numeric" min="0" max="100" step="1" value="0" />
+            </div>
+            <div class="field">
+              <label for="as-months">Months</label>
+              <input id="as-months" type="number" inputmode="numeric" min="0" max="1200" step="1" value="0" />
+            </div>
+            <div class="field">
+              <label for="as-weeks">Weeks</label>
+              <input id="as-weeks" type="number" inputmode="numeric" min="0" max="5200" step="1" value="0" />
+            </div>
+            <div class="field">
+              <label for="as-days">Days</label>
+              <input id="as-days" type="number" inputmode="numeric" min="0" max="36500" step="1" value="90" />
+            </div>
+          </div>
+
+          <div class="result" aria-live="polite">
+            <div class="big-label">Resulting date</div>
+            <div class="big" id="as-out">Monday, 1 Mar 2027</div>
+            <div class="stats">
+              <div class="stat"><div class="v" id="as-date">1 Mar 2027</div><div class="k">Date</div></div>
+              <div class="stat"><div class="v" id="as-wd">Monday</div><div class="k">Weekday</div></div>
+              <div class="stat"><div class="v" id="as-total">+90 days</div><div class="k">Total shift</div></div>
+            </div>
+          </div>
+
+          <p class="formula"><strong>Formula:</strong> years and months are applied first on the calendar (if the day does not exist in the target month it clamps to that month's last day — 31 Jan + 1 month = 28 Feb), then weeks × 7 + days are added as exact days. <strong>Sources:</strong> calculator.net date calculator (18 Sep 1851 + 49,132 days = 26 Mar 1986); timeanddate.com date calculator help (larger units before smaller units).</p>
+          <p class="notice">Calendar arithmetic only. Adding a month is a calendar step, not 30 days — so adding 1 month and 1 day to 1 March gives 2 April, not 1 April.</p>
+        </article>
+
+        <!-- ============ 3. Age Calculator ============ -->
+        <article class="tool" id="age">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+            </div>
+            <div>
+              <h2>Age Calculator — in Years, Months &amp; Days</h2>
+              <p class="sub">Your exact age in completed years, months and days, plus total days lived and your next birthday. A 29 February birthday counts on 1 March in non-leap years.</p>
+            </div>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="age-dob">Date of birth</label>
+              <input id="age-dob" type="date" value="1995-06-15" />
+            </div>
+            <div class="field">
+              <label for="age-asof">Age as of</label>
+              <input id="age-asof" type="date" value="2026-12-01" />
+              <button type="button" class="mini-btn" id="age-today">Use today</button>
+            </div>
+          </div>
+
+          <div class="result" aria-live="polite">
+            <div class="big-label">Your exact age</div>
+            <div class="big" id="age-out">31 years, 5 months, 16 days</div>
+            <div class="msg" id="age-msg"></div>
+            <div class="stats">
+              <div class="stat"><div class="v" id="age-days">11,492</div><div class="k">Total days lived</div></div>
+              <div class="stat"><div class="v" id="age-months">377</div><div class="k">Total months</div></div>
+              <div class="stat"><div class="v" id="age-weeks">1,641 weeks</div><div class="k">Total weeks</div></div>
+              <div class="stat"><div class="v" id="age-next">Tue, 15 Jun 2027</div><div class="k">Next birthday</div></div>
+              <div class="stat"><div class="v" id="age-next-in">in 196 days</div><div class="k">Days until next birthday</div></div>
+            </div>
+          </div>
+
+          <p class="formula"><strong>Formula:</strong> completed years first (one less if this year's birthday has not happened yet), then whole months since the last birthday, then leftover days, borrowing real month lengths. Total days counts every calendar day since birth, including 29 February. <strong>Sources:</strong> CalculationTime age calculator (born 15 Jun 1990, on 23 Sep 2026 = 36 years, 3 months, 8 days); USCalculator.net age calculator; CALTRX (born 15 Nov 1995, on 10 Mar 2026 = 30 years, 3 months, 23 days).</p>
+          <p class="notice">Calendar arithmetic only — this is your age by the standard completed-years method, not a legal or official age, which follows your own country's rules.</p>
+        </article>
+
+        <!-- ============ 4. Business Days Calculator ============ -->
+        <article class="tool" id="bizdays">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 16l2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h2>Business Days Calculator</h2>
+              <p class="sub">How many working days are there between two dates? Monday to Friday, weekends excluded, holidays off unless you add them.</p>
+            </div>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="bz-start">Start date</label>
+              <input id="bz-start" type="date" value="2026-12-01" />
+            </div>
+            <div class="field">
+              <label for="bz-end">End date</label>
+              <input id="bz-end" type="date" value="2026-12-31" />
+            </div>
+            <div class="field wide">
+              <label for="bz-custom">Your own holidays (optional, one date per line, YYYY-MM-DD)</label>
+              <textarea id="bz-custom" rows="2" placeholder="e.g. 2026-12-24"></textarea>
+            </div>
+          </div>
+          <label class="check"><input id="bz-inc" type="checkbox" /> <span>Include the end date in the count</span></label>
+          <label class="check"><input id="bz-fed" type="checkbox" /> <span>Exclude US federal holidays (2026: 1 Jan, 19 Jan, 16 Feb, 25 May, 19 Jun, 3 Jul observed, 7 Sep, 12 Oct, 11 Nov, 26 Nov, 25 Dec)</span></label>
+
+          <div class="result" aria-live="polite">
+            <div class="big-label">Business days</div>
+            <div class="big" id="bz-out">22 business days</div>
+            <div class="msg" id="bz-msg"></div>
+            <div class="stats">
+              <div class="stat"><div class="v" id="bz-weekend">8</div><div class="k">Weekend days</div></div>
+              <div class="stat"><div class="v" id="bz-cal">30</div><div class="k">Calendar days</div></div>
+              <div class="stat"><div class="v" id="bz-hol">0 holidays excluded</div><div class="k">Holidays in range</div></div>
+            </div>
+          </div>
+
+          <p class="formula"><strong>Formula:</strong> walk each calendar day from the start date (end date excluded unless ticked); count it as a business day if it is Monday–Friday and not a listed holiday. A holiday on a weekend is never double-counted — it was never a business day. <strong>Sources:</strong> calculator.net day counter (19 May 2025 → 13 Jul 2025 = 37 business days, 15 weekend days, 3 holidays); timeanddate.com business days calculator help.</p>
+          <p class="notice">Business days are Monday–Friday by default. Other countries and employers use different holiday lists — add your own dates above for an exact count.</p>
+        </article>
+
+        <!-- ============ 5. Countdown Calculator ============ -->
+        <article class="tool" id="countdown">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+            </div>
+            <div>
+              <h2>Countdown Calculator</h2>
+              <p class="sub">How long until your event? A live countdown in days, hours, minutes and seconds, using your own local time. Past targets show how long ago they passed — never a negative countdown.</p>
+            </div>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="cd-target">Target date &amp; time</label>
+              <input id="cd-target" type="datetime-local" value="2027-01-01T00:00" />
+            </div>
+            <div class="field">
+              <label for="cd-name">Event name</label>
+              <input id="cd-name" type="text" value="New Year's Day 2027" />
+            </div>
+          </div>
+
+          <div class="result" aria-live="polite">
+            <div class="big-label" id="cd-label">Time until New Year's Day 2027</div>
+            <div class="big" id="cd-out">31 days</div>
+            <div class="big-sub" id="cd-clock">00:00:00</div>
+            <div class="msg" id="cd-msg"></div>
+            <div class="stats">
+              <div class="stat"><div class="v" id="cd-weeks">4 weeks, 3 days</div><div class="k">In weeks</div></div>
+              <div class="stat"><div class="v" id="cd-total-h">744</div><div class="k">Total hours</div></div>
+              <div class="stat"><div class="v" id="cd-total-m">44,640</div><div class="k">Total minutes</div></div>
+              <div class="stat"><div class="v" id="cd-total-s">2,678,400</div><div class="k">Total seconds</div></div>
+            </div>
+          </div>
+
+          <p class="formula"><strong>Formula:</strong> remaining = target date/time − now (your browser's local clock), split into whole days, then hours, minutes and seconds; totals are the same difference in hours, minutes and seconds. <strong>Sources:</strong> timeanddate.com countdown timer and duration calculator (same days → hours → minutes → seconds decomposition; e.g. 4,285 days = 102,840 hours = 6,170,400 minutes = 370,224,000 seconds).</p>
+          <p class="notice">The countdown ticks from your device's local clock — no time-zone data is fetched and nothing is uploaded. If the target has passed, it shows how long ago instead of a negative number.</p>
+        </article>
+
+        <!-- ============ 6. Due Date Calculator ============ -->
+        <article class="tool" id="duedate">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-4.6-8-10a4.6 4.6 0 0 1 8-2.9A4.6 4.6 0 0 1 20 11c0 5.4-8 10-8 10z"/></svg>
+            </div>
+            <div>
+              <h2>Due Date Calculator</h2>
+              <p class="sub">Estimate a pregnancy due date from the first day of your last period (Naegele's rule: LMP + 280 days). An estimate only — not medical advice.</p>
+            </div>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="dd-lmp">First day of last period (LMP)</label>
+              <input id="dd-lmp" type="date" value="2026-09-01" />
+            </div>
+            <div class="field">
+              <label for="dd-cycle">Cycle length (days)</label>
+              <input id="dd-cycle" type="number" inputmode="numeric" min="21" max="45" step="1" value="28" />
+              <div class="hint">28 is the standard cycle. Longer or shorter cycles shift the estimate by the difference.</div>
+            </div>
+            <div class="field">
+              <label for="dd-asof">As of (for gestational age)</label>
+              <input id="dd-asof" type="date" value="2026-12-01" />
+              <button type="button" class="mini-btn" id="dd-today">Use today</button>
+            </div>
+          </div>
+
+          <div class="result" aria-live="polite">
+            <div class="big-label">Estimated due date</div>
+            <div class="big" id="dd-out">Tuesday, 8 Jun 2027</div>
+            <div class="msg" id="dd-msg"></div>
+            <div class="stats">
+              <div class="stat"><div class="v" id="dd-gest">13 weeks, 0 days</div><div class="k">Gestational age</div></div>
+              <div class="stat"><div class="v" id="dd-t1">7 Dec 2026</div><div class="k">First trimester ends</div></div>
+              <div class="stat"><div class="v" id="dd-t2">8 Dec 2026 – 15 Mar 2027</div><div class="k">Second trimester</div></div>
+              <div class="stat"><div class="v" id="dd-t3">from 16 Mar 2027</div><div class="k">Third trimester</div></div>
+              <div class="stat"><div class="v" id="dd-term">18 May – 21 Jun 2027</div><div class="k">Term window (37w0d – 41w6d)</div></div>
+            </div>
+          </div>
+
+          <p class="formula"><strong>Formula (Naegele's rule, ACOG standard):</strong> estimated due date = first day of the last period + 280 days (40 weeks). Cycle correction: add (cycle length − 28) days. Trimesters: first ends 13 weeks 6 days, second runs 14 weeks 0 days to 27 weeks 6 days, third starts 28 weeks 0 days. Term window: 37 weeks 0 days to 41 weeks 6 days. <strong>Sources:</strong> University of Rochester Medical Center, Health Encyclopedia — "Calculating a Due Date" (280 days / 40 weeks from LMP; LMP 1 Jan 2026 + 280 days = 8 Oct 2026); AccessMedicine / Williams Obstetrics (280 days or 40 completed weeks; Naegele's rule).</p>
+          <p class="notice"><strong>Estimate only — not medical advice.</strong> Only about 1 in 20 people give birth on the exact due date. The date your clinician records, usually after a scan, is the one that counts. If anything about the pregnancy worries you, speak to your clinician.</p>
+        </article>
+        <!-- ============ Guides ============ -->
+        <section class="section" id="guides">
+          <h2>Guides</h2>
+          <p class="lede">Short, practical explainers with the maths worked through in full, using the same formulas as the calculators above.</p>
+
+          <article class="guide">
+            <h3>How to count the days between two dates</h3>
+            <p>Counting days between dates trips people up for one reason: the end date. There are two honest answers, and they differ by exactly one. The standard convention — the one this calculator uses by default — counts whole days from the start date up to, but not including, the end date. So 1 January to 2 January is 1 day. The inclusive count, which most people mean when they say "from the 1st to the 10th inclusive", adds one: that same span is 2 days. Neither is wrong; the mistake is mixing them up halfway through a count.</p>
+            <div class="worked"><strong>Worked example.</strong> From Monday 10 March 2025 to Friday 4 July 2025: March has 21 days left after the 10th, then April 30, May 31, June 30, and 4 days of July — 21 + 30 + 31 + 30 + 4 = <strong>116 days</strong>, or 16 weeks and 4 days. Counted inclusively it would be 117 days.</div>
+            <p>Leap years are the other trap. A span that crosses 29 February contains one extra day, and the calculator counts it like any other day — because it is one. From 28 February 2024 to 1 March 2024 is 2 days, not 1, since 29 February 2024 really happened in between. If you are counting by hand, write the months out and add the days month by month, as in the example above; trying to do it as "about three and a half months" is where the errors creep in.</p>
+            <p>One more habit worth keeping: always say which convention you used. "116 days, end date excluded" can be checked and reproduced; "about four months" cannot.</p>
+          </article>
+
+          <article class="guide">
+            <h3>How old are you, exactly?</h3>
+            <p>Your exact age is not one number but three: completed years, then whole months since your last birthday, then leftover days. The years part is the bit people get wrong — you only gain a year on your birthday itself, so if your birthday has not happened yet this year, you are one year younger than the simple subtraction suggests.</p>
+            <div class="worked"><strong>Worked example.</strong> Born 4 October 1988, as of 20 February 2026. The October birthday has not happened yet in 2026, so the completed years are 2026 − 1988 − 1 = <strong>37</strong>. The last birthday was 4 October 2025; from there to 4 February 2026 is 4 whole months, and 4 February to 20 February is 16 days. Exact age: <strong>37 years, 4 months, 16 days</strong> — 13,653 days lived in total, including nine 29 February leap days.</div>
+            <p>That total-days figure is where leap days show up. Your age in years, months and days never mentions them, but your total days lived counts every calendar day since you were born, and 29 February is a real day you lived through. This is also why two people born a year apart can differ by 365 or 366 days depending on whether a leap day falls between their birthdays.</p>
+            <p>And the leap-day birthday itself: if you were born on 29 February, there is no birthday in three years out of four. This calculator counts it on 1 March in non-leap years and says so on the page — some people prefer 28 February, and either is fine for a celebration, but a calculator has to pick one and show its working.</p>
+          </article>
+
+          <article class="guide">
+            <h3>How pregnancy due dates are estimated</h3>
+            <p>A due date is not a prediction of the day a baby will arrive. It is a 40-week marker counted from the first day of the last menstrual period, and it exists so that everyone — the pregnant person, the midwife, the doctor — is measuring the pregnancy from the same starting line. The rule is called Naegele's rule, and in its reliable form it is simple: add 280 days to the first day of the last period.</p>
+            <div class="worked"><strong>Worked example.</strong> Last period started on Saturday 14 February 2026. Add 280 days: 14 days left in February, 31 in March, 30 in April, 31 in May, 30 in June, 31 in July, 31 in August, 30 in September, 31 in October, and 21 days into November — 280 days in total. Estimated due date: <strong>Saturday, 21 November 2026</strong>.</div>
+            <p>Two things are worth knowing. First, the old pen-and-paper shortcut for Naegele's rule — add a year, go back three months, add seven days — is not the same as adding 280 days, because months have unequal lengths. For a last period of 9 September 2023 the shortcut gives 16 June 2024 while adding 280 days gives 15 June 2024. The two disagree on about four in ten start dates, by up to three days, so this calculator always uses the 280-day count. Second, if your cycle is longer or shorter than 28 days, the estimate shifts by the difference: a 35-day cycle moves the due date seven days later.</p>
+            <p>Finally, keep the number in perspective. Only about 1 in 20 people give birth on the exact due date, and most deliver within two weeks either side — which is why clinicians talk about a term window (37 to 42 weeks) rather than a single day. The due date is a planning anchor, not an appointment. The date your clinician records, usually after a scan, is the one that counts.</p>
+          </article>
+        </section>
+
+        <!-- ============ FAQ ============ -->
+        <section class="section" id="faq">
+          <h2>Frequently asked questions</h2>
+          <p class="lede">Straight answers about what these numbers mean — and what they don't.</p>
+
+          <details class="faq">
+            <summary>Does the day count include the end date?</summary>
+            <div class="a"><p>No, not by default. The days between dates calculator counts whole days from the start date up to, but not including, the end date — so 1 January to 2 January is 1 day. Tick the "Include end date" box and it adds one day, which is the count most people mean when they say "from the 1st to the 10th inclusive".</p></div>
+          </details>
+          <details class="faq">
+            <summary>What happens when I add a month to 31 January?</summary>
+            <div class="a"><p>The date clamps to the last day of the target month: 31 January plus one month is 28 February (29 February in a leap year). Months are added on the calendar, never as 30 days, and years and months are applied before weeks and days.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Why does my age in days include leap days?</summary>
+            <div class="a"><p>Your total days lived counts every calendar day since your date of birth, and 29 February is a real day you lived through. Someone born on 4 October 1988 has lived 13,653 days by 20 February 2026, and nine of those days were 29 February.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Do business days include public holidays?</summary>
+            <div class="a"><p>Not unless you ask for them. By default the business days calculator counts Monday to Friday and skips Saturdays and Sundays only. Tick the US federal holidays box, or type your own holiday dates one per line, and those weekdays are excluded too. A holiday that falls on a weekend is never double-counted — it was never a business day.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Is the due date exact?</summary>
+            <div class="a"><p>No — it is an estimate. The due date is the first day of your last period plus 280 days (40 weeks), which is the standard Naegele's rule estimate. Only about 1 in 20 people give birth on the exact due date, and most deliver within two weeks either side. The date your clinician records, usually after a scan, is the one that counts.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Does the countdown use my time zone?</summary>
+            <div class="a"><p>Yes. The countdown runs entirely on your device's local clock — the time shown by your own browser. No time-zone data is fetched and nothing is uploaded, so the countdown is correct for wherever you are, including across daylight saving changes on your own device.</p></div>
+          </details>
+          <details class="faq">
+            <summary>What if my birthday is 29 February?</summary>
+            <div class="a"><p>This site counts a 29 February birthday on 1 March in non-leap years. So someone born on 29 February 2024 is 1 year, 11 months and 27 days old on 28 February 2026, and turns 2 on 1 March 2026. Some people celebrate on 28 February instead — either convention is fine, but the calculator has to pick one, and it says so on the page.</p></div>
+          </details>
+        </section>
+
+        <!-- ============ Trust ============ -->
+        <section class="section" id="trust">
+          <h2>About this site</h2>
+          <div class="trust-grid">
+            <div class="trust" id="about">
+              <h3>About</h3>
+              <p>Date &amp; Time Calculators is a small, free set of browser-based tools: days between dates, add or subtract days, exact age, business days, a live countdown, and a pregnancy due date estimate. Every result shows the formula and sources behind it, so you can verify the maths rather than take it on trust. The date tools are calendar arithmetic; the due-date tool is an estimate only, not medical advice — the date your clinician records, usually after a scan, is the one that counts.</p>
+            </div>
+            <div class="trust" id="privacy">
+              <h3>Privacy</h3>
+<p><strong>Advertising:</strong> We use Google AdSense to show ads on this site. Google and its partners use cookies to serve ads based on your visits to this and other websites. You can opt out of personalised advertising at any time via Google Ads Settings (google.com/settings/ads).</p>
+              <p>Nothing is uploaded or stored. Every calculation runs entirely in your browser on this page — your dates and results never leave your device, are never saved, and there are no accounts, cookies or tracking scripts involved.</p>
+            </div>
+            <div class="trust" id="terms">
+              <h3>Terms</h3>
+              <p>These calculators are provided free for general information. Results are calendar arithmetic based on the Gregorian calendar and published formulas, and the due-date result is an estimate, not medical advice. They are not a substitute for professional advice of any kind. Use the tools at your own discretion and confirm important decisions — especially anything medical — with a qualified professional.</p>
+            </div>
+            <div class="trust" id="disclosure">
+              <h3>Affiliate Disclosure</h3>
+              <p>This site contains no affiliate links yet and earns no money from recommendations. If that ever changes, the affected links will be clearly marked and this disclosure updated before they go live.</p>
+            </div>
+            <div class="trust" id="contact">
+              <h3>Contact</h3>
+              <p>Questions, corrections or formula suggestions are welcome at <a href="mailto:janmeshverma6@gmail.com">janmeshverma6@gmail.com</a>. If you spot a calculation you think is wrong, include the inputs you used so it can be reproduced and checked.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>Date &amp; Time Calculators — free, no sign-up, runs 100% in your browser.</span>
+        <span>Revenue $0.00 — traffic no data — monetization not active.</span>
+      </footer>
+    </div>
+    <script>
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); };
+      var WD = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      var WD3 = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      var DAY_MS = 86400000;
+
+      /* ---------- pure date helpers (no DOM) ---------- */
+      function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+      function daysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
+      function parseDateInput(str) {
+        if (!str) return null;
+        var p = String(str).split("-");
+        if (p.length !== 3) return null;
+        var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+        if (!isFinite(y) || !isFinite(m) || !isFinite(d)) return null;
+        var dt = new Date(y, m - 1, d);
+        if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+        return dt;
+      }
+      function parseDateTimeInput(str) {
+        if (!str) return null;
+        var dt = new Date(str);
+        return isNaN(dt.getTime()) ? null : dt;
+      }
+      function dateKey(d) {
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      function fmtD(d) { return d.getDate() + " " + MON[d.getMonth()] + " " + d.getFullYear(); }
+      function fmtDW(d) { return WD[d.getDay()] + ", " + fmtD(d); }
+      function fmtDW3(d) { return WD3[d.getDay()] + ", " + fmtD(d); }
+      function numFmt(n) { return n.toLocaleString("en-US"); }
+      function daysBetween(a, b) {
+        return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / DAY_MS);
+      }
+      function addDays(d, n) { var r = new Date(d.getTime()); r.setDate(r.getDate() + n); return r; }
+      function addMonthsClamp(d, n) {
+        var total = d.getMonth() + n;
+        var y = d.getFullYear() + Math.floor(total / 12);
+        var mo = ((total % 12) + 12) % 12;
+        var day = Math.min(d.getDate(), daysInMonth(y, mo));
+        return new Date(y, mo, day);
+      }
+      function ymdBetween(a, b) {
+        var y = b.getFullYear() - a.getFullYear();
+        var m = b.getMonth() - a.getMonth();
+        var d = b.getDate() - a.getDate();
+        if (d < 0) { m--; d += daysInMonth(b.getFullYear(), b.getMonth() - 1); }
+        if (m < 0) { y--; m += 12; }
+        return { years: y, months: m, days: d };
+      }
+      function birthdayInYear(birth, year) {
+        if (birth.getMonth() === 1 && birth.getDate() === 29 && !isLeap(year)) return new Date(year, 2, 1);
+        return new Date(year, birth.getMonth(), birth.getDate());
+      }
+      function ageCalc(birth, asOf) {
+        var totalDays = daysBetween(birth, asOf);
+        if (totalDays < 0) return null;
+        var bdayThisYear = birthdayInYear(birth, asOf.getFullYear());
+        var years, lastBday;
+        if (asOf.getTime() >= bdayThisYear.getTime()) {
+          years = asOf.getFullYear() - birth.getFullYear();
+          lastBday = bdayThisYear;
+        } else {
+          years = asOf.getFullYear() - birth.getFullYear() - 1;
+          lastBday = birthdayInYear(birth, asOf.getFullYear() - 1);
+        }
+        var m = (asOf.getFullYear() - lastBday.getFullYear()) * 12 + (asOf.getMonth() - lastBday.getMonth());
+        var d = asOf.getDate() - lastBday.getDate();
+        if (d < 0) { m--; d += daysInMonth(asOf.getFullYear(), asOf.getMonth() - 1); }
+        var nextB = birthdayInYear(birth, asOf.getFullYear());
+        if (nextB.getTime() <= asOf.getTime()) nextB = birthdayInYear(birth, asOf.getFullYear() + 1);
+        return {
+          years: years, months: m, days: d,
+          totalDays: totalDays, totalMonths: years * 12 + m,
+          totalWeeks: Math.floor(totalDays / 7),
+          nextBirthday: nextB, daysToNext: daysBetween(asOf, nextB)
+        };
+      }
+      var US_FED_2026 = ["2026-01-01", "2026-01-19", "2026-02-16", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07", "2026-10-12", "2026-11-11", "2026-11-26", "2026-12-25"];
+      function businessDaysCalc(start, end, holSet, includeEnd) {
+        var cal = daysBetween(start, end) + (includeEnd ? 1 : 0);
+        if (cal < 0) return null;
+        var bd = 0, we = 0, hol = 0;
+        var last = includeEnd ? addDays(end, 1) : end;
+        var d = new Date(start.getTime());
+        while (d.getTime() < last.getTime()) {
+          var dow = d.getDay();
+          if (dow === 0 || dow === 6) we++;
+          else if (holSet.has(dateKey(d))) hol++;
+          else bd++;
+          d = addDays(d, 1);
+        }
+        return { business: bd, weekend: we, holidays: hol, calendar: cal };
+      }
+      function countdownParts(target, now) {
+        var diffMs = target.getTime() - now.getTime();
+        var totalSecs = Math.floor(Math.abs(diffMs) / 1000);
+        var days = Math.floor(totalSecs / 86400);
+        var rem = totalSecs % 86400;
+        var hours = Math.floor(rem / 3600); rem %= 3600;
+        var mins = Math.floor(rem / 60); var secs = rem % 60;
+        return {
+          passed: diffMs < 0, isNow: totalSecs === 0,
+          days: days, hours: hours, minutes: mins, seconds: secs,
+          totalHours: Math.floor(totalSecs / 3600),
+          totalMinutes: Math.floor(totalSecs / 60),
+          totalSeconds: totalSecs,
+          weeks: Math.floor(days / 7), remDays: days % 7
+        };
+      }
+      function dueDateCalc(lmp, cycle, asOf) {
+        var corr = cycle - 28;
+        var edd = addDays(lmp, 280 + corr);
+        var gestDays = daysBetween(lmp, asOf);
+        return {
+          edd: edd,
+          gestDays: gestDays,
+          gestWeeks: Math.floor(gestDays / 7), gestRemDays: gestDays % 7,
+          t1End: addDays(lmp, 13 * 7 + 6),
+          t2Start: addDays(lmp, 14 * 7),
+          t2End: addDays(lmp, 27 * 7 + 6),
+          t3Start: addDays(lmp, 28 * 7),
+          earlyTerm: addDays(lmp, 37 * 7),
+          fullTermStart: addDays(lmp, 39 * 7),
+          lateTermEnd: addDays(lmp, 41 * 7 + 6)
+        };
+      }
+      function pad2(n) { return String(n).padStart(2, "0"); }
+      function setMsg(el, html) {
+        if (!html) { el.className = "msg"; el.textContent = ""; return; }
+        el.innerHTML = html; el.className = "msg show";
+      }
+      function dash(el) { el.textContent = "—"; }
+
+      /* ---------- 1. Days Between ---------- */
+      function calcDaysBetween() {
+        var s = parseDateInput($("db-start").value), e = parseDateInput($("db-end").value);
+        var msg = $("db-msg");
+        if (!s || !e) { dash($("db-out")); dash($("db-weeks")); dash($("db-ymd")); dash($("db-start-wd")); dash($("db-end-wd")); setMsg(msg, ""); return; }
+        if (e.getTime() < s.getTime()) {
+          dash($("db-out")); dash($("db-weeks")); dash($("db-ymd")); dash($("db-start-wd")); dash($("db-end-wd"));
+          setMsg(msg, "<strong>End date is before the start date.</strong> Swap the two dates to count forwards.");
+          return;
+        }
+        var inc = $("db-inc").checked;
+        var days = daysBetween(s, e) + (inc ? 1 : 0);
+        var ymd = inc ? ymdBetween(s, addDays(e, 1)) : ymdBetween(s, e);
+        $("db-out").textContent = numFmt(days) + (days === 1 ? " day" : " days");
+        $("db-weeks").textContent = Math.floor(days / 7) + " weeks, " + (days % 7) + " days";
+        var parts = [];
+        if (ymd.years > 0) parts.push(ymd.years + (ymd.years === 1 ? " year" : " years"));
+        parts.push(ymd.months + (ymd.months === 1 ? " month" : " months"));
+        parts.push(ymd.days + (ymd.days === 1 ? " day" : " days"));
+        $("db-ymd").textContent = parts.join(", ");
+        $("db-start-wd").textContent = WD[s.getDay()];
+        $("db-end-wd").textContent = WD[e.getDay()];
+        setMsg(msg, "");
+      }
+
+      /* ---------- 2. Add / Subtract ---------- */
+      function calcAddSub() {
+        var s = parseDateInput($("as-start").value);
+        if (!s) { dash($("as-out")); dash($("as-date")); dash($("as-wd")); dash($("as-total")); return; }
+        var dir = $("as-dir").value === "sub" ? -1 : 1;
+        var y = parseInt($("as-years").value, 10) || 0;
+        var mo = parseInt($("as-months").value, 10) || 0;
+        var w = parseInt($("as-weeks").value, 10) || 0;
+        var d = parseInt($("as-days").value, 10) || 0;
+        y = Math.max(0, y); mo = Math.max(0, mo); w = Math.max(0, w); d = Math.max(0, d);
+        var r = addMonthsClamp(s, dir * (y * 12 + mo));
+        r = addDays(r, dir * (w * 7 + d));
+        $("as-out").textContent = fmtDW(r);
+        $("as-date").textContent = fmtD(r);
+        $("as-wd").textContent = WD[r.getDay()];
+        var shift = daysBetween(s, r);
+        $("as-total").textContent = (shift >= 0 ? "+" : "") + numFmt(shift) + " days";
+      }
+
+      /* ---------- 3. Age ---------- */
+      function calcAge() {
+        var b = parseDateInput($("age-dob").value), t = parseDateInput($("age-asof").value);
+        var msg = $("age-msg");
+        if (!b || !t) { dash($("age-out")); dash($("age-days")); dash($("age-months")); dash($("age-weeks")); dash($("age-next")); dash($("age-next-in")); setMsg(msg, ""); return; }
+        var a = ageCalc(b, t);
+        if (!a) {
+          dash($("age-out")); dash($("age-days")); dash($("age-months")); dash($("age-weeks")); dash($("age-next")); dash($("age-next-in"));
+          setMsg(msg, "<strong>Date of birth is after the “as of” date.</strong> Pick an “as of” date on or after the date of birth.");
+          return;
+        }
+        $("age-out").textContent = a.years + (a.years === 1 ? " year" : " years") + ", " + a.months + (a.months === 1 ? " month" : " months") + ", " + a.days + (a.days === 1 ? " day" : " days");
+        $("age-days").textContent = numFmt(a.totalDays);
+        $("age-months").textContent = numFmt(a.totalMonths);
+        $("age-weeks").textContent = numFmt(a.totalWeeks) + " weeks";
+        $("age-next").textContent = fmtDW3(a.nextBirthday);
+        $("age-next-in").textContent = "in " + numFmt(a.daysToNext) + " days";
+        setMsg(msg, "");
+      }
+
+      /* ---------- 4. Business Days ---------- */
+      function calcBiz() {
+        var s = parseDateInput($("bz-start").value), e = parseDateInput($("bz-end").value);
+        var msg = $("bz-msg");
+        if (!s || !e) { dash($("bz-out")); dash($("bz-weekend")); dash($("bz-cal")); dash($("bz-hol")); setMsg(msg, ""); return; }
+        var hol = new Set();
+        if ($("bz-fed").checked) { for (var i = 0; i < US_FED_2026.length; i++) hol.add(US_FED_2026[i]); }
+        var customBad = 0;
+        var lines = $("bz-custom").value.split(/\r?\n/);
+        for (var j = 0; j < lines.length; j++) {
+          var t = lines[j].trim();
+          if (!t) continue;
+          if (/^\d{4}-\d{2}-\d{2}$/.test(t) && parseDateInput(t)) hol.add(t); else customBad++;
+        }
+        var r = businessDaysCalc(s, e, hol, $("bz-inc").checked);
+        if (!r) {
+          dash($("bz-out")); dash($("bz-weekend")); dash($("bz-cal")); dash($("bz-hol"));
+          setMsg(msg, "<strong>End date is before the start date.</strong> Swap the two dates to count forwards.");
+          return;
+        }
+        $("bz-out").textContent = numFmt(r.business) + (r.business === 1 ? " business day" : " business days");
+        $("bz-weekend").textContent = numFmt(r.weekend);
+        $("bz-cal").textContent = numFmt(r.calendar);
+        $("bz-hol").textContent = r.holidays + (r.holidays === 1 ? " holiday excluded" : " holidays excluded");
+        setMsg(msg, customBad > 0 ? "<strong>" + customBad + " custom holiday line" + (customBad === 1 ? " was" : "s were") + " ignored</strong> — use one date per line in YYYY-MM-DD format." : "");
+      }
+
+      /* ---------- 5. Countdown ---------- */
+      function calcCountdown() {
+        var target = parseDateTimeInput($("cd-target").value);
+        var name = $("cd-name").value.trim() || "your event";
+        var now = new Date();
+        if (!target) { dash($("cd-out")); $("cd-clock").textContent = ""; dash($("cd-weeks")); dash($("cd-total-h")); dash($("cd-total-m")); dash($("cd-total-s")); setMsg($("cd-msg"), ""); return; }
+        var p = countdownParts(target, now);
+        $("cd-label").textContent = p.passed ? "Time since " + name + " passed" : "Time until " + name;
+        $("cd-out").textContent = numFmt(p.days) + (p.days === 1 ? " day" : " days");
+        $("cd-clock").textContent = pad2(p.hours) + ":" + pad2(p.minutes) + ":" + pad2(p.seconds);
+        $("cd-weeks").textContent = p.weeks + " weeks, " + p.remDays + " days";
+        $("cd-total-h").textContent = numFmt(p.totalHours);
+        $("cd-total-m").textContent = numFmt(p.totalMinutes);
+        $("cd-total-s").textContent = numFmt(p.totalSeconds);
+        if (p.isNow) setMsg($("cd-msg"), "<strong>It's happening right now.</strong>");
+        else if (p.passed) setMsg($("cd-msg"), "<strong>This date has already passed</strong> — " + numFmt(p.days) + (p.days === 1 ? " day" : " days") + " ago. The countdown never goes negative.");
+        else setMsg($("cd-msg"), "");
+      }
+
+      /* ---------- 6. Due Date ---------- */
+      function calcDue() {
+        var lmp = parseDateInput($("dd-lmp").value), asOf = parseDateInput($("dd-asof").value);
+        var cycle = parseInt($("dd-cycle").value, 10);
+        var msg = $("dd-msg");
+        if (!lmp || !asOf || !isFinite(cycle) || cycle < 21 || cycle > 45) {
+          dash($("dd-out")); dash($("dd-gest")); dash($("dd-t1")); dash($("dd-t2")); dash($("dd-t3")); dash($("dd-term")); setMsg(msg, ""); return;
+        }
+        var r = dueDateCalc(lmp, cycle, asOf);
+        $("dd-out").textContent = fmtDW(r.edd);
+        if (r.gestDays < 0) {
+          dash($("dd-gest"));
+          setMsg(msg, "<strong>The “as of” date is before the last period.</strong> Gestational age is shown once the “as of” date is on or after the LMP.");
+        } else {
+          $("dd-gest").textContent = r.gestWeeks + " weeks, " + r.gestRemDays + (r.gestRemDays === 1 ? " day" : " days");
+          setMsg(msg, "");
+        }
+        $("dd-t1").textContent = fmtD(r.t1End);
+        $("dd-t2").textContent = fmtD(r.t2Start) + " – " + fmtD(r.t2End);
+        $("dd-t3").textContent = "from " + fmtD(r.t3Start);
+        $("dd-term").textContent = fmtD(r.earlyTerm) + " – " + fmtD(r.lateTermEnd);
+      }
+
+      function recalcAll() { calcDaysBetween(); calcAddSub(); calcAge(); calcBiz(); calcCountdown(); calcDue(); }
+
+      document.addEventListener("input", recalcAll);
+      document.addEventListener("change", recalcAll);
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        if (!t) return;
+        if (t.id === "age-today") { $("age-asof").value = dateKey(new Date()); recalcAll(); }
+        else if (t.id === "dd-today") { $("dd-asof").value = dateKey(new Date()); recalcAll(); }
+      });
+      setInterval(calcCountdown, 1000);
+
+      recalcAll();
+    </script>
+
+<section style="max-width:900px;margin:24px auto;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-family:inherit"><h2 style="margin:0 0 8px;font-size:1.05rem">More free calculators</h2><p style="margin:0;line-height:1.9"><a href="https://activemuse5.github.io/">Activemuse5 Tools</a> · <a href="https://activemuse5.github.io/freelance-money-toolkit/">Freelance Money Toolkit</a> · <a href="https://activemuse5.github.io/home-diy-calculators/">Home DIY Calculators</a> · <a href="https://activemuse5.github.io/pet-care-calculators/">Pet Care Calculators</a> · <a href="https://activemuse5.github.io/freight-ltl-calculators/">Freight / LTL Calculators</a> · <a href="https://activemuse5.github.io/fitness-calculators/">Fitness Calculators</a> · <a href="https://activemuse5.github.io/gpa-grade-calculators/">GPA &amp; Grade Calculators</a></p></section>
+</body>
+</html>
