@@ -68,6 +68,11 @@
           "@type": "Question",
           "name": "What if my birthday is 29 February?",
           "acceptedAnswer": { "@type": "Answer", "text": "This site counts a 29 February birthday on 1 March in non-leap years. So someone born on 29 February 2024 is 1 year, 11 months and 27 days old on 28 February 2026, and turns 2 on 1 March 2026. Some people celebrate on 28 February instead — either convention is fine, but the calculator has to pick one, and it says so on the page." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I count business days between two dates?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Count the days from Monday to Friday and skip Saturdays and Sundays, then subtract any holidays you list. From 1 to 31 December 2026 is 30 calendar days but 22 business days, because December has 8 weekend days; including the end date makes it 23, and excluding US federal holidays makes it 21, because Christmas Day falls on a Friday. The business days guide has the full worked examples." }
         }
       ]
     }
@@ -450,7 +455,7 @@
             </div>
           </div>
 
-          <p class="formula"><strong>Formula:</strong> walk each calendar day from the start date (end date excluded unless ticked); count it as a business day if it is Monday–Friday and not a listed holiday. A holiday on a weekend is never double-counted — it was never a business day. <strong>Sources:</strong> calculator.net day counter (19 May 2025 → 13 Jul 2025 = 37 business days, 15 weekend days, 3 holidays); timeanddate.com business days calculator help.</p>
+          <p class="formula"><strong>Formula:</strong> walk each calendar day from the start date (end date excluded unless ticked); count it as a business day if it is Monday–Friday and not a listed holiday. A holiday on a weekend is never double-counted — it was never a business day. <strong>Sources:</strong> calculator.net day counter (19 May 2025 → 13 Jul 2025 = 37 business days, 15 weekend days, 3 holidays); timeanddate.com business days calculator help. See the <a href="#bizdays-guide">business days guide</a> for worked examples.</p>
           <p class="notice">Business days are Monday–Friday by default. Other countries and employers use different holiday lists — add your own dates above for an exact count.</p>
         </article>
 
@@ -567,6 +572,14 @@
             <p>Two things are worth knowing. First, the old pen-and-paper shortcut for Naegele's rule — add a year, go back three months, add seven days — is not the same as adding 280 days, because months have unequal lengths. For a last period of 9 September 2023 the shortcut gives 16 June 2024 while adding 280 days gives 15 June 2024. The two disagree on about four in ten start dates, by up to three days, so this calculator always uses the 280-day count. Second, if your cycle is longer or shorter than 28 days, the estimate shifts by the difference: a 35-day cycle moves the due date seven days later.</p>
             <p>Finally, keep the number in perspective. Only about 1 in 20 people give birth on the exact due date, and most deliver within two weeks either side — which is why clinicians talk about a term window (37 to 42 weeks) rather than a single day. The due date is a planning anchor, not an appointment. The date your clinician records, usually after a scan, is the one that counts.</p>
           </article>
+
+          <article class="guide" id="bizdays-guide">
+            <h3>Business days vs calendar days: how to count working days</h3>
+            <p>Calendar days count every day on the calendar; business days count only Monday to Friday, skipping Saturdays and Sundays — and, if you ask for them, public holidays too. The gap between the two is why a "30-day" deadline and a "30-business-day" deadline are very different things: roughly two in every seven calendar days are weekend days.</p>
+            <div class="worked"><strong>Worked example — the calculator's defaults.</strong> From 1 December to 31 December 2026 is <strong>30 calendar days</strong> (the end date is not counted unless you tick the box). December 2026 has 8 weekend days — 5–6, 12–13, 19–20 and 26–27 December — so the business days are 30 − 8 = <strong>22</strong>. Tick "include the end date" and the count becomes 31 calendar days and <strong>23 business days</strong>, because 31 December is a Thursday. Tick "exclude US federal holidays" as well and Christmas Day (Friday 25 December) drops out, leaving <strong>21 business days</strong>.</div>
+            <p>A shorter check shows the same logic. One working week, Monday 7 December to Friday 11 December 2026, is 4 calendar days with the end date excluded — Monday to Thursday — and <strong>4 business days</strong>. Include the end date and it is 5 calendar days and <strong>5 business days</strong>, because Friday is a working day. The rule never changes: walk each day, count it only if it is Monday–Friday and not a listed holiday, and never double-count a holiday that falls on a weekend — it was never a business day.</p>
+            <p>Try your own dates in the <a href="#bizdays">business days calculator</a> — it counts the weekends and holidays for you and shows the calendar-day total alongside.</p>
+          </article>
         </section>
 
         <!-- ============ FAQ ============ -->
@@ -601,6 +614,10 @@
           <details class="faq">
             <summary>What if my birthday is 29 February?</summary>
             <div class="a"><p>This site counts a 29 February birthday on 1 March in non-leap years. So someone born on 29 February 2024 is 1 year, 11 months and 27 days old on 28 February 2026, and turns 2 on 1 March 2026. Some people celebrate on 28 February instead — either convention is fine, but the calculator has to pick one, and it says so on the page.</p></div>
+          </details>
+          <details class="faq">
+            <summary>How do I count business days between two dates?</summary>
+            <div class="a"><p>Count the days from Monday to Friday and skip Saturdays and Sundays, then subtract any holidays you list. From 1 to 31 December 2026 is 30 calendar days but 22 business days, because December has 8 weekend days; including the end date makes it 23, and excluding US federal holidays makes it 21, because Christmas Day falls on a Friday. The business days guide has the full worked examples.</p></div>
           </details>
         </section>
 
