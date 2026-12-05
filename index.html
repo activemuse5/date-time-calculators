@@ -73,6 +73,11 @@
           "@type": "Question",
           "name": "How do I count business days between two dates?",
           "acceptedAnswer": { "@type": "Answer", "text": "Count the days from Monday to Friday and skip Saturdays and Sundays, then subtract any holidays you list. From 1 to 31 December 2026 is 30 calendar days but 22 business days, because December has 8 weekend days; including the end date makes it 23, and excluding US federal holidays makes it 21, because Christmas Day falls on a Friday. The business days guide has the full worked examples." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I add days to a date?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Start from your date and add the days, counting month by month — or use the add days calculator. 1 December 2026 plus 90 days is Monday 1 March 2027, and 31 January 2026 plus one month clamps to Saturday 28 February 2026, because months are added on the calendar before weeks and days. To go backwards, subtract instead: 1 December 2026 minus 45 days is Saturday 17 October 2026." }
         }
       ]
     }
@@ -370,7 +375,7 @@
             </div>
           </div>
 
-          <p class="formula"><strong>Formula:</strong> years and months are applied first on the calendar (if the day does not exist in the target month it clamps to that month's last day — 31 Jan + 1 month = 28 Feb), then weeks × 7 + days are added as exact days. <strong>Sources:</strong> calculator.net date calculator (18 Sep 1851 + 49,132 days = 26 Mar 1986); timeanddate.com date calculator help (larger units before smaller units).</p>
+          <p class="formula"><strong>Formula:</strong> years and months are applied first on the calendar (if the day does not exist in the target month it clamps to that month's last day — 31 Jan + 1 month = 28 Feb), then weeks × 7 + days are added as exact days. <strong>Sources:</strong> calculator.net date calculator (18 Sep 1851 + 49,132 days = 26 Mar 1986); timeanddate.com date calculator help (larger units before smaller units). See the <a href="#addsub-guide">add days guide</a> for worked examples.</p>
           <p class="notice">Calendar arithmetic only. Adding a month is a calendar step, not 30 days — so adding 1 month and 1 day to 1 March gives 2 April, not 1 April.</p>
         </article>
 
@@ -484,14 +489,14 @@
 
           <div class="result" aria-live="polite">
             <div class="big-label" id="cd-label">Time until New Year's Day 2027</div>
-            <div class="big" id="cd-out">31 days</div>
+            <div class="big" id="cd-out">27 days</div>
             <div class="big-sub" id="cd-clock">00:00:00</div>
             <div class="msg" id="cd-msg"></div>
             <div class="stats">
-              <div class="stat"><div class="v" id="cd-weeks">4 weeks, 3 days</div><div class="k">In weeks</div></div>
-              <div class="stat"><div class="v" id="cd-total-h">744</div><div class="k">Total hours</div></div>
-              <div class="stat"><div class="v" id="cd-total-m">44,640</div><div class="k">Total minutes</div></div>
-              <div class="stat"><div class="v" id="cd-total-s">2,678,400</div><div class="k">Total seconds</div></div>
+              <div class="stat"><div class="v" id="cd-weeks">3 weeks, 6 days</div><div class="k">In weeks</div></div>
+              <div class="stat"><div class="v" id="cd-total-h">648</div><div class="k">Total hours</div></div>
+              <div class="stat"><div class="v" id="cd-total-m">38,880</div><div class="k">Total minutes</div></div>
+              <div class="stat"><div class="v" id="cd-total-s">2,332,800</div><div class="k">Total seconds</div></div>
             </div>
           </div>
 
@@ -580,6 +585,15 @@
             <p>A shorter check shows the same logic. One working week, Monday 7 December to Friday 11 December 2026, is 4 calendar days with the end date excluded — Monday to Thursday — and <strong>4 business days</strong>. Include the end date and it is 5 calendar days and <strong>5 business days</strong>, because Friday is a working day. The rule never changes: walk each day, count it only if it is Monday–Friday and not a listed holiday, and never double-count a holiday that falls on a weekend — it was never a business day.</p>
             <p>Try your own dates in the <a href="#bizdays">business days calculator</a> — it counts the weekends and holidays for you and shows the calendar-day total alongside.</p>
           </article>
+
+          <article class="guide" id="addsub-guide">
+            <h3>Add days to a date: how to count forward from any date</h3>
+            <p>Adding days to a date sounds trivial until the count crosses a month boundary. The reliable way is to add month by month, not by guessing how long a month is: count the days left in the starting month, then add whole months, then the days left over. The calculator does exactly this — and it adds years and months on the calendar first, before weeks and days, so a month is never treated as 30 days.</p>
+            <div class="worked"><strong>Worked example — the calculator's defaults.</strong> From Tuesday 1 December 2026, add 90 days. December has 30 days left after the 1st, January has 31, February 2027 has 28 (2027 is not a leap year), and 1 day into March — 30 + 31 + 28 + 1 = <strong>90 days</strong>. The result is <strong>Monday, 1 March 2027</strong>.</div>
+            <p>Months are added on the calendar, never as a fixed number of days, and they always come first. Adding 1 month to 31 January 2026 lands on Saturday 28 February 2026, because February has no 31st — the date clamps to the last day of the target month. And adding 1 month and 1 day to 1 March gives 2 April, not 1 April: the month step comes first (1 March to 1 April), then the day is added.</p>
+            <p>Going backwards works the same way, in reverse. 1 December 2026 minus 45 days: November contributes 30 days back to 1 November, then 15 more days back into October, landing on Saturday 17 October 2026. If instead you need a date a set number of working days away, use the business days calculator — it skips weekends and holidays for you.</p>
+            <p>Try your own dates in the <a href="#addsub">add / subtract days calculator</a> — it shows the resulting date and weekday, and the total shift in days.</p>
+          </article>
         </section>
 
         <!-- ============ FAQ ============ -->
@@ -618,6 +632,10 @@
           <details class="faq">
             <summary>How do I count business days between two dates?</summary>
             <div class="a"><p>Count the days from Monday to Friday and skip Saturdays and Sundays, then subtract any holidays you list. From 1 to 31 December 2026 is 30 calendar days but 22 business days, because December has 8 weekend days; including the end date makes it 23, and excluding US federal holidays makes it 21, because Christmas Day falls on a Friday. The business days guide has the full worked examples.</p></div>
+          </details>
+          <details class="faq">
+            <summary>How do I add days to a date?</summary>
+            <div class="a"><p>Start from your date and add the days, counting month by month — or use the add days calculator. 1 December 2026 plus 90 days is Monday 1 March 2027, and 31 January 2026 plus one month clamps to Saturday 28 February 2026, because months are added on the calendar before weeks and days. To go backwards, subtract instead: 1 December 2026 minus 45 days is Saturday 17 October 2026.</p></div>
           </details>
         </section>
 
@@ -939,6 +957,6 @@
       recalcAll();
     </script>
 
-<section style="max-width:900px;margin:24px auto;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-family:inherit"><h2 style="margin:0 0 8px;font-size:1.05rem">More free calculators</h2><p style="margin:0;line-height:1.9"><a href="https://activemuse5.github.io/">Activemuse5 Tools</a> · <a href="https://activemuse5.github.io/freelance-money-toolkit/">Freelance Money Toolkit</a> · <a href="https://activemuse5.github.io/home-diy-calculators/">Home DIY Calculators</a> · <a href="https://activemuse5.github.io/pet-care-calculators/">Pet Care Calculators</a> · <a href="https://activemuse5.github.io/freight-ltl-calculators/">Freight / LTL Calculators</a> · <a href="https://activemuse5.github.io/fitness-calculators/">Fitness Calculators</a> · <a href="https://activemuse5.github.io/gpa-grade-calculators/">GPA &amp; Grade Calculators</a> · <a href="https://activemuse5.github.io/tip-bill-calculators/">Tip &amp; Bill Calculators</a> · <a href="https://activemuse5.github.io/roofing-calculators/">Roofing Calculators</a> · <a href="https://activemuse5.github.io/paycheck-calculators/">Paycheck Calculators</a></p></section>
+<section style="max-width:900px;margin:24px auto;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-family:inherit"><h2 style="margin:0 0 8px;font-size:1.05rem">More free calculators</h2><p style="margin:0;line-height:1.9"><a href="https://activemuse5.github.io/">Activemuse5 Tools</a> · <a href="https://activemuse5.github.io/freelance-money-toolkit/">Freelance Money Toolkit</a> · <a href="https://activemuse5.github.io/home-diy-calculators/">Home DIY Calculators</a> · <a href="https://activemuse5.github.io/pet-care-calculators/">Pet Care Calculators</a> · <a href="https://activemuse5.github.io/freight-ltl-calculators/">Freight / LTL Calculators</a> · <a href="https://activemuse5.github.io/fitness-calculators/">Fitness Calculators</a> · <a href="https://activemuse5.github.io/gpa-grade-calculators/">GPA &amp; Grade Calculators</a> · <a href="https://activemuse5.github.io/tip-bill-calculators/">Tip &amp; Bill Calculators</a> · <a href="https://activemuse5.github.io/roofing-calculators/">Roofing Calculators</a> · <a href="https://activemuse5.github.io/paycheck-calculators/">Paycheck Calculators</a> · <a href="https://activemuse5.github.io/electricity-energy-calculators/">Electricity &amp; Energy Calculators</a></p></section>
 </body>
 </html>
