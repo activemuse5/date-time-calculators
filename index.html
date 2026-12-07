@@ -87,6 +87,11 @@
           "@type": "Question",
           "name": "How do I add days to a date?",
           "acceptedAnswer": { "@type": "Answer", "text": "Start from your date and add the days, counting month by month — or use the add days calculator. 1 December 2026 plus 90 days is Monday 1 March 2027, and 31 January 2026 plus one month clamps to Saturday 28 February 2026, because months are added on the calendar before weeks and days. To go backwards, subtract instead: 1 December 2026 minus 45 days is Saturday 17 October 2026." }
+        },
+        {
+          "@type": "Question",
+          "name": "How long ago was that date?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Count the days from that date to today with the days between dates calculator — the end date is excluded by default, so 1 January 2000 to 7 December 2026 is 9,837 days ago (26 years, 11 months, 6 days), and 1 January 2020 to 7 December 2026 is 2,532 days ago (6 years, 11 months, 6 days). Tick \"Include end date\" to add one day. The how long ago guide has the full worked examples." }
         }
       ]
     }
@@ -332,7 +337,7 @@
           </div>
 
           <p class="formula"><strong>Formula:</strong> days = end date − start date in whole days (end date excluded unless ticked). The calendar breakdown counts whole months on the calendar, then leftover days. Leap days are counted like any other day. <strong>Sources:</strong> calculator.net date calculator (worked example: 24 Dec 1962 → 5 Jun 2018 = 20,252 days); timeanddate.com duration calculator (24 Mar 2012 → 16 Dec 2023 inclusive = 4,285 days).</p>
-          <p class="notice">Calendar arithmetic only — dates use the Gregorian calendar. The count excludes the end date by default; tick the box above for an inclusive count.</p>
+          <p class="notice">Calendar arithmetic only — dates use the Gregorian calendar. The count excludes the end date by default; tick the box above for an inclusive count. See the <a href="#guide-how-long-ago">how long ago guide</a> for worked examples.</p>
         </article>
 
         <!-- ============ 2. Add / Subtract Days ============ -->
@@ -603,6 +608,16 @@
             <p>Going backwards works the same way, in reverse. 1 December 2026 minus 45 days: November contributes 30 days back to 1 November, then 15 more days back into October, landing on Saturday 17 October 2026. If instead you need a date a set number of working days away, use the business days calculator — it skips weekends and holidays for you.</p>
             <p>Try your own dates in the <a href="#addsub">add / subtract days calculator</a> — it shows the resulting date and weekday, and the total shift in days.</p>
           </article>
+
+          <article class="guide" id="guide-how-long-ago">
+            <h3>How long ago was that? Work out how many days ago something happened</h3>
+            <p>"How long ago was that?" is a days-between-dates question with today as the end date. Put the older date first and today second in the <a href="#daysbetween">days between dates calculator</a>, and the answer is the number of whole days from that date up to, but not including, today — the same end-date-excluded convention the calculator uses by default. Tick "Include end date" and it adds one day, which is the count most people mean when they include today itself.</p>
+            <div class="worked"><strong>Worked example — the year 2000.</strong> From Saturday 1 January 2000 to Monday 7 December 2026 is <strong>9,837 days</strong> — 1,405 weeks and 2 days. The calendar breakdown is <strong>26 years, 11 months, 6 days</strong>: 1 January 2000 plus 26 years is 1 January 2026, plus 11 months is 1 December 2026, plus 6 days is 7 December 2026. Counted inclusively, with today included, it would be 9,838 days.</div>
+            <p>The same span reads as an age in the <a href="#age">age calculator</a>: someone born on 1 January 2000 is 26 years, 11 months and 6 days old on 7 December 2026, having lived 9,837 days in total. The age tool's years, months and days breakdown works exactly the same way — completed years first, then whole months since the last birthday, then leftover days.</p>
+            <div class="worked"><strong>Worked example — the year 2020.</strong> From Wednesday 1 January 2020 to Monday 7 December 2026 is <strong>2,532 days</strong> — 361 weeks and 5 days — or <strong>6 years, 11 months, 6 days</strong>. Counted inclusively it would be 2,533 days.</div>
+            <p>Leap days are counted like any other day, because 29 February really happened. Seven of them fall between 1 January 2000 and 7 December 2026 — in 2000, 2004, 2008, 2012, 2016, 2020 and 2024 — and two fall between 1 January 2020 and 7 December 2026, in 2020 and 2024. That is why a rough "26 years × 365 days" estimate falls short: 26 × 365 is 9,490, but the real count is 9,837 — the missing 347 days are the 11 months and 6 days on top of the 26 years, plus those 7 leap days. Never average leap days away.</p>
+            <p>One last check before you trust the number: make sure the older date is the start date. If the date you enter is in the future, the calculator tells you the end date is before the start date — for a future date, use the <a href="#countdown">countdown calculator</a> instead, which shows how long until it happens.</p>
+          </article>
         </section>
 
         <!-- ============ FAQ ============ -->
@@ -645,6 +660,10 @@
           <details class="faq">
             <summary>How do I add days to a date?</summary>
             <div class="a"><p>Start from your date and add the days, counting month by month — or use the add days calculator. 1 December 2026 plus 90 days is Monday 1 March 2027, and 31 January 2026 plus one month clamps to Saturday 28 February 2026, because months are added on the calendar before weeks and days. To go backwards, subtract instead: 1 December 2026 minus 45 days is Saturday 17 October 2026.</p></div>
+          </details>
+          <details class="faq">
+            <summary>How long ago was that date?</summary>
+            <div class="a"><p>Count the days from that date to today with the days between dates calculator — the end date is excluded by default, so 1 January 2000 to 7 December 2026 is 9,837 days ago (26 years, 11 months, 6 days), and 1 January 2020 to 7 December 2026 is 2,532 days ago (6 years, 11 months, 6 days). Tick "Include end date" to add one day. The how long ago guide has the full worked examples.</p></div>
           </details>
         </section>
 
@@ -966,6 +985,6 @@
       recalcAll();
     </script>
 
-<section style="max-width:900px;margin:24px auto;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-family:inherit"><h2 style="margin:0 0 8px;font-size:1.05rem">More free calculators</h2><p style="margin:0;line-height:1.9"><a href="https://activemuse5.github.io/">Activemuse5 Tools</a> · <a href="https://activemuse5.github.io/freelance-money-toolkit/">Freelance Money Toolkit</a> · <a href="https://activemuse5.github.io/home-diy-calculators/">Home DIY Calculators</a> · <a href="https://activemuse5.github.io/pet-care-calculators/">Pet Care Calculators</a> · <a href="https://activemuse5.github.io/freight-ltl-calculators/">Freight / LTL Calculators</a> · <a href="https://activemuse5.github.io/fitness-calculators/">Fitness Calculators</a> · <a href="https://activemuse5.github.io/gpa-grade-calculators/">GPA &amp; Grade Calculators</a> · <a href="https://activemuse5.github.io/tip-bill-calculators/">Tip &amp; Bill Calculators</a> · <a href="https://activemuse5.github.io/roofing-calculators/">Roofing Calculators</a> · <a href="https://activemuse5.github.io/paycheck-calculators/">Paycheck Calculators</a> · <a href="https://activemuse5.github.io/electricity-energy-calculators/">Electricity &amp; Energy Calculators</a> · <a href="https://activemuse5.github.io/sales-tax-calculators/">Sales Tax Calculators</a></p></section>
+<section style="max-width:900px;margin:24px auto;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-family:inherit"><h2 style="margin:0 0 8px;font-size:1.05rem">More free calculators</h2><p style="margin:0;line-height:1.9"><a href="https://activemuse5.github.io/">Activemuse5 Tools</a> · <a href="https://activemuse5.github.io/freelance-money-toolkit/">Freelance Money Toolkit</a> · <a href="https://activemuse5.github.io/home-diy-calculators/">Home DIY Calculators</a> · <a href="https://activemuse5.github.io/pet-care-calculators/">Pet Care Calculators</a> · <a href="https://activemuse5.github.io/freight-ltl-calculators/">Freight / LTL Calculators</a> · <a href="https://activemuse5.github.io/fitness-calculators/">Fitness Calculators</a> · <a href="https://activemuse5.github.io/gpa-grade-calculators/">GPA &amp; Grade Calculators</a> · <a href="https://activemuse5.github.io/tip-bill-calculators/">Tip &amp; Bill Calculators</a> · <a href="https://activemuse5.github.io/roofing-calculators/">Roofing Calculators</a> · <a href="https://activemuse5.github.io/paycheck-calculators/">Paycheck Calculators</a> · <a href="https://activemuse5.github.io/electricity-energy-calculators/">Electricity &amp; Energy Calculators</a> · <a href="https://activemuse5.github.io/sales-tax-calculators/">Sales Tax Calculators</a> · <a href="https://activemuse5.github.io/pallet-calculators/">Pallet Calculators</a></p></section>
 </body>
 </html>
