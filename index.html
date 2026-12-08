@@ -92,6 +92,11 @@
           "@type": "Question",
           "name": "How long ago was that date?",
           "acceptedAnswer": { "@type": "Answer", "text": "Count the days from that date to today with the days between dates calculator — the end date is excluded by default, so 1 January 2000 to 7 December 2026 is 9,837 days ago (26 years, 11 months, 6 days), and 1 January 2020 to 7 December 2026 is 2,532 days ago (6 years, 11 months, 6 days). Tick \"Include end date\" to add one day. The how long ago guide has the full worked examples." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I work out how many days until an event?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use the countdown calculator — it counts the whole days left from right now, using your device's clock, and splits the time into days, hours, minutes and seconds. From midnight at the start of Tuesday 8 December 2026, New Year's Day 2027 (the calculator's default target) is 24 days away — 3 weeks and 3 days — and Christmas Day 2026 is 17 days away. The count ticks down during the day because it counts whole 24-hour periods remaining. The countdown guide has the full worked examples." }
         }
       ]
     }
@@ -515,7 +520,7 @@
           </div>
 
           <p class="formula"><strong>Formula:</strong> remaining = target date/time − now (your browser's local clock), split into whole days, then hours, minutes and seconds; totals are the same difference in hours, minutes and seconds. <strong>Sources:</strong> timeanddate.com countdown timer and duration calculator (same days → hours → minutes → seconds decomposition; e.g. 4,285 days = 102,840 hours = 6,170,400 minutes = 370,224,000 seconds).</p>
-          <p class="notice">The countdown ticks from your device's local clock — no time-zone data is fetched and nothing is uploaded. If the target has passed, it shows how long ago instead of a negative number.</p>
+          <p class="notice">The countdown ticks from your device's local clock — no time-zone data is fetched and nothing is uploaded. If the target has passed, it shows how long ago instead of a negative number. See the <a href="#guide-countdown">countdown guide</a> for worked examples with the calculator's own defaults.</p>
         </article>
 
         <!-- ============ 6. Due Date Calculator ============ -->
@@ -618,6 +623,15 @@
             <p>Leap days are counted like any other day, because 29 February really happened. Seven of them fall between 1 January 2000 and 7 December 2026 — in 2000, 2004, 2008, 2012, 2016, 2020 and 2024 — and two fall between 1 January 2020 and 7 December 2026, in 2020 and 2024. That is why a rough "26 years × 365 days" estimate falls short: 26 × 365 is 9,490, but the real count is 9,837 — the missing 347 days are the 11 months and 6 days on top of the 26 years, plus those 7 leap days. Never average leap days away.</p>
             <p>One last check before you trust the number: make sure the older date is the start date. If the date you enter is in the future, the calculator tells you the end date is before the start date — for a future date, use the <a href="#countdown">countdown calculator</a> instead, which shows how long until it happens.</p>
           </article>
+
+          <article class="guide" id="guide-countdown">
+            <h3>How many days until…? Work out any countdown</h3>
+            <p>A countdown is a days-between-dates question with "now" as the start date and your event as the end date — with one difference. The days between dates calculator counts whole calendar days between two dates, but the countdown calculator counts whole 24-hour periods left from this exact moment, using your own device's clock. It splits the time left into whole days, then hours, minutes and seconds, and it never goes negative: once the target has passed, it shows how long ago it happened instead.</p>
+            <div class="worked"><strong>Worked example — the calculator's defaults.</strong> The countdown calculator opens with New Year's Day 2027 (1 January 2027, 00:00) as its target. From midnight at the start of Tuesday 8 December 2026, the time left is <strong>24 days</strong> — 3 weeks and 3 days — or 576 hours, 34,560 minutes, 2,073,600 seconds. The same span in the days between dates calculator is also 24 days, because both count the end date the same way from midnight to midnight.</div>
+            <p>The number moves during the day, and that is by design. Whole days are counted by flooring the time left, so by noon on 8 December the same countdown already reads 23 days — half a day has passed, so only 23 whole days remain. At midnight it reads exactly 23 days, with no hours left over. A countdown is a live number, not a date on a calendar, so the worked example above is anchored to midnight so you can check it.</p>
+            <div class="worked"><strong>Worked example — Christmas Day.</strong> Christmas Day 2026 falls on Friday 25 December. From midnight at the start of Tuesday 8 December 2026 there are <strong>17 days</strong> to go — 2 weeks and 3 days — or 408 hours, 24,480 minutes, 1,468,800 seconds. Count it by hand and the months agree: 23 days left in December after the 8th takes you to 31 December, and 1 January is the 24th day; Christmas is 7 days earlier, so 24 − 7 = 17.</div>
+            <p>Try your own event in the <a href="#countdown">countdown calculator</a> — set the target date and time, and it shows the days, hours, minutes and seconds left, plus the totals in hours, minutes and seconds.</p>
+          </article>
         </section>
 
         <!-- ============ FAQ ============ -->
@@ -664,6 +678,10 @@
           <details class="faq">
             <summary>How long ago was that date?</summary>
             <div class="a"><p>Count the days from that date to today with the days between dates calculator — the end date is excluded by default, so 1 January 2000 to 7 December 2026 is 9,837 days ago (26 years, 11 months, 6 days), and 1 January 2020 to 7 December 2026 is 2,532 days ago (6 years, 11 months, 6 days). Tick "Include end date" to add one day. The how long ago guide has the full worked examples.</p></div>
+          </details>
+          <details class="faq">
+            <summary>How do I work out how many days until an event?</summary>
+            <div class="a"><p>Use the countdown calculator — it counts the whole days left from right now, using your device's clock, and splits the time into days, hours, minutes and seconds. From midnight at the start of Tuesday 8 December 2026, New Year's Day 2027 (the calculator's default target) is 24 days away — 3 weeks and 3 days — and Christmas Day 2026 is 17 days away. The count ticks down during the day because it counts whole 24-hour periods remaining. The countdown guide has the full worked examples.</p></div>
           </details>
         </section>
 
@@ -985,6 +1003,6 @@
       recalcAll();
     </script>
 
-<section style="max-width:900px;margin:24px auto;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-family:inherit"><h2 style="margin:0 0 8px;font-size:1.05rem">More free calculators</h2><p style="margin:0;line-height:1.9"><a href="https://activemuse5.github.io/">Activemuse5 Tools</a> · <a href="https://activemuse5.github.io/freelance-money-toolkit/">Freelance Money Toolkit</a> · <a href="https://activemuse5.github.io/home-diy-calculators/">Home DIY Calculators</a> · <a href="https://activemuse5.github.io/pet-care-calculators/">Pet Care Calculators</a> · <a href="https://activemuse5.github.io/freight-ltl-calculators/">Freight / LTL Calculators</a> · <a href="https://activemuse5.github.io/fitness-calculators/">Fitness Calculators</a> · <a href="https://activemuse5.github.io/gpa-grade-calculators/">GPA &amp; Grade Calculators</a> · <a href="https://activemuse5.github.io/tip-bill-calculators/">Tip &amp; Bill Calculators</a> · <a href="https://activemuse5.github.io/roofing-calculators/">Roofing Calculators</a> · <a href="https://activemuse5.github.io/paycheck-calculators/">Paycheck Calculators</a> · <a href="https://activemuse5.github.io/electricity-energy-calculators/">Electricity &amp; Energy Calculators</a> · <a href="https://activemuse5.github.io/sales-tax-calculators/">Sales Tax Calculators</a> · <a href="https://activemuse5.github.io/pallet-calculators/">Pallet Calculators</a></p></section>
+<section style="max-width:900px;margin:24px auto;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-family:inherit"><h2 style="margin:0 0 8px;font-size:1.05rem">More free calculators</h2><p style="margin:0;line-height:1.9"><a href="https://activemuse5.github.io/">Activemuse5 Tools</a> · <a href="https://activemuse5.github.io/freelance-money-toolkit/">Freelance Money Toolkit</a> · <a href="https://activemuse5.github.io/home-diy-calculators/">Home DIY Calculators</a> · <a href="https://activemuse5.github.io/pet-care-calculators/">Pet Care Calculators</a> · <a href="https://activemuse5.github.io/freight-ltl-calculators/">Freight / LTL Calculators</a> · <a href="https://activemuse5.github.io/fitness-calculators/">Fitness Calculators</a> · <a href="https://activemuse5.github.io/gpa-grade-calculators/">GPA &amp; Grade Calculators</a> · <a href="https://activemuse5.github.io/tip-bill-calculators/">Tip &amp; Bill Calculators</a> · <a href="https://activemuse5.github.io/roofing-calculators/">Roofing Calculators</a> · <a href="https://activemuse5.github.io/paycheck-calculators/">Paycheck Calculators</a> · <a href="https://activemuse5.github.io/electricity-energy-calculators/">Electricity &amp; Energy Calculators</a> · <a href="https://activemuse5.github.io/sales-tax-calculators/">Sales Tax Calculators</a> · <a href="https://activemuse5.github.io/pallet-calculators/">Pallet Calculators</a> · <a href="https://activemuse5.github.io/cbm-container-calculators/">CBM &amp; Container Calculators</a></p></section>
 </body>
 </html>
