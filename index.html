@@ -642,7 +642,14 @@
           </article>
         </section>
 
-        <!-- ============ FAQ ============ -->
+        
+          <article class="guide">
+            <h3>Leap years and month lengths: the two traps in every date count</h3>
+            <p>Almost every wrong date calculation comes from one of two places: February, and the assumption that months are interchangeable. A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400 — so 2000 was a leap year but 1900 was not, and 2100 will not be either. That rule decides whether 29 February exists at all, which is why a span that crosses February in a leap year is one day longer than the same span a year later. Month lengths are the second trap: adding "one month" to 31 January has no exact answer, because February has no 31st, and different systems resolve it differently — some land on 28 February, others roll into March. Whenever a contract, notice period or deadline says "one month", the safe reading is the same date in the next month, clamped to that month's last day, and it is worth confirming which convention the other side uses before relying on it.</p>
+            <p class="worked"><b>Worked examples:</b> from 1 February 2024 to 1 March 2024 is <b>29 days</b>, because 2024 is divisible by 4 and not a century year; the same span in 2025 is <b>28 days</b>. From 31 January 2026, one calendar month later clamped to the month end is <b>28 February 2026</b>, while a strict 30-day count lands on <b>2 March 2026</b> — a two-day difference that matters if the date is a payment deadline. Business-day counts add a third trap: a span of 10 calendar days starting on a Friday contains only 6 business days once two weekends are removed, which is why delivery promises quoted in business days feel longer than they sound.</p>
+            <p>The calculators above apply these rules consistently: day counts use the real calendar including leap days, age is computed in completed years, months and days rather than by dividing by 365, and business days skip Saturdays and Sundays. Public holidays are the one thing no general calculator can know, because they differ by country and region — if a deadline falls near a holiday where you live, subtract it yourself from the business-day result.</p>
+          </article>
+<!-- ============ FAQ ============ -->
         <section class="section" id="faq">
           <h2>Frequently asked questions</h2>
           <p class="lede">Straight answers about what these numbers mean — and what they don't.</p>
